@@ -71,10 +71,19 @@ test('unauthorized PR generates one dry-run report; never changes PR state',asyn
   assert.match(gh.getComments()[0].body,/Authorized \(dry run\)/);
   assert.equal(gh.getComments().length,1);
 });
-test('authorized PR without prior warning remains silent',async()=>{
+test('authorized PR receives one report that follows authorization changes',async()=>{
   const gh=mockGitHub(pr([issue()]));
-  assert.equal(await gh.reply(payload),'authorized (no report needed)');
-  assert.equal(gh.getComments().length,0);
+  assert.equal(await gh.reply(payload),'authorized');
+  assert.match(gh.getComments()[0].body,/Authorized \(dry run\)/);
+  assert.equal(await gh.reply(payload),'authorized (unchanged)');
+  assert.equal(gh.getComments().length,1);
+  gh.setPR(pr([]));
+  await gh.reply(payload);
+  assert.match(gh.getComments()[0].body,/Unauthorized \(dry run\)/);
+  gh.setPR(pr([issue()]));
+  await gh.reply(payload);
+  assert.match(gh.getComments()[0].body,/Authorized \(dry run\)/);
+  assert.equal(gh.getComments().length,1);
 });
 test('a contributor cannot impersonate the bot comment marker',async()=>{
   const gh=mockGitHub(pr(),[{id:42,body:REPORT_MARKER+'\nfake'}]);

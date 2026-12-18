@@ -148,7 +148,6 @@ export function githubClient({appId, privateKey, fetchImpl = fetch}) {
     let {policy,result} = await getDecision(ctx,token);
     if (result.status === 'skipped') return result.status;
     let existing = await findReport(ctx,token);
-    if (result.status === 'authorized' && !existing) return 'authorized (no report needed)';
     if (result.status === 'unauthorized' && policy.mode === 'enforce') {
       // Publish a reason first. Then independently re-fetch the policy and
       // current PR to reduce the chance of acting on stale authorization.

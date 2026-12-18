@@ -13,8 +13,8 @@ curupira-bot is used in its own repository to govern contributions (dogfooding).
 
 1. Maintainer assigns an open issue to a contributor through GitHub.
 2. Contributor opens a PR against the repository with a valid native link, e.g. `Closes #123`.
-3. curupira-bot checks all linked issues and their assignees. Authorized PRs stay open and ordinarily receive no comment.
-4. Unauthorized PRs receive one bot-owned report, updated rather than duplicated on later audits.
+3. curupira-bot checks all linked issues and their assignees. Authorized PRs stay open and receive an authorization report.
+4. The bot updates its existing report rather than creating duplicate reports on later audits.
 5. The app revalidates open PRs when an issue is assigned, unassigned, closed or reopened. There is no need to edit the PR to trigger an assignment recheck.
 6. In enforce mode, the bot publishes a reason, re-reads configuration and authority, closes only if the PR is still unauthorized and enforcement is still active, and updates the report to confirm closure. A failed closure is never reported as successful. Closed PRs must be reopened manually after authorization is restored.
 

@@ -117,14 +117,16 @@ test('independent policy flags and cross-repository restriction',()=>{
 });
 test('forked external PR is authorized without collaborator access when assignment matches',async()=>{
   const gh=mock({source:policy('enforce'),current:pr([issue()])});
-  assert.equal(await gh.reply(pullPayload),'authorized (no report needed)');
+  assert.equal(await gh.reply(pullPayload),'authorized');
+  assert.match(gh.comments[0].body,/Authorized/);
   assert.equal(gh.closeCalls().length,0);
   assert.ok(gh.calls.every(c=>!c.path.includes('/alice/project/')));
 });
 test('issue assignment change automatically revalidates linked PR without PR edit',async()=>{
   const gh=mock({current:pr([issue()])});
   await gh.reply(pullPayload);
-  assert.equal(gh.comments.length,0);
+  assert.equal(gh.comments.length,1);
+  assert.match(gh.comments[0].body,/Authorized/);
   gh.setPR(pr([issue(null)]));
   assert.equal(await gh.reply(issuePayload,'issues'),'revalidated 1 linked PR(s)');
   assert.match(gh.comments[0].body,/no assignee/);

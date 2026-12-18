@@ -83,7 +83,7 @@ In GitHub App settings enable Contents read, confirm Pull requests read/write, a
 | Open linked issue assigned to another user | Unauthorized report |
 | Closed linked issue | Unauthorized report |
 | Multiple linked issues, one not assigned to author | Unauthorized report |
-| All linked open issues assigned to author | Authorized, no warning |
+| All linked open issues assigned to author | Authorized report, remains open |
 | Fork PR, no repository write permission, valid assignment | Authorized |
 | Remove assignment on open authorized PR | Automatic unauthorized report without PR edit |
 | Restore assignment while PR remains open | Existing report updated to Authorized |
