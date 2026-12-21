@@ -47,7 +47,7 @@ export function renderReport(result, mode = 'dry-run', closed = false) {
   }
   const lines = result.reasons.map(({code,issue}) => {
     switch (code) {
-      case 'NO_LINKED_ISSUE': return '- No linked issue was found. Link an open issue using **Closes #123** in the PR description (replace 123 with the issue number), or ask a maintainer to link it.';
+      case 'NO_LINKED_ISSUE': return '- No linked issue was found. Link an open issue using **Closes #<issue-number>** in the PR description, or ask a maintainer to link it.';
       case 'CROSS_REPOSITORY_ISSUE': return '- ' + issue + ': the linked issue must belong to this repository.';
       case 'ISSUE_NOT_OPEN': return '- ' + issue + ': the linked issue is not open.';
       case 'ISSUE_UNASSIGNED': return '- ' + issue + ': the linked issue has no assignee.';
